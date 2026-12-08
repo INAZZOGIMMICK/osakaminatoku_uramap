@@ -1,0 +1,1 @@
+# osakaminatoku_uramap
