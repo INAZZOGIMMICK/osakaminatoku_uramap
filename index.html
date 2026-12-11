@@ -24,6 +24,7 @@
       --blue: #1e88e5;
       --yellow: #ffd43b;
       --mint: #2ec4b6;
+      --purple: #845ec2;
       --gray-bg: #f3f7fa;
       --text-muted: #536482;
 
@@ -51,13 +52,22 @@
       font-family: 'M PLUS Rounded 1c', sans-serif;
       color: var(--navy);
       background-color: var(--bg-sky);
-      /* パステル水色に白い格子模様 */
       background-image:
         linear-gradient(to right, var(--grid-line) 2px, transparent 2px),
         linear-gradient(to bottom, var(--grid-line) 2px, transparent 2px);
       background-size: 28px 28px;
-      padding-bottom: 96px;
+      padding-bottom: 92px;
       line-height: 1.5;
+      top: 0 !important;
+    }
+
+    /* Google翻訳の上部デフォルトバーを隠してポップなUIを保つ */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.VIpgJd-ZVi9od-ORHb-OEVmcd {
+      display: none !important;
+    }
+    body > .skiptranslate {
+      display: none !important;
     }
 
     /* 共通ハードシャドウカード */
@@ -72,7 +82,7 @@
     .ribbon-wrap {
       display: flex;
       justify-content: center;
-      margin: 22px 0 14px;
+      margin: 20px 0 12px;
     }
 
     .ribbon-label {
@@ -83,8 +93,8 @@
       background: var(--navy);
       color: var(--white);
       font-weight: 900;
-      font-size: 1.05rem;
-      padding: 8px 26px;
+      font-size: 1.02rem;
+      padding: 7px 24px;
       border-radius: 8px;
       letter-spacing: 0.04em;
       box-shadow: 0 3px 0 rgba(20, 36, 75, 0.25);
@@ -103,35 +113,35 @@
 
     .ribbon-label::before {
       left: -10px;
-      border-width: 14px 10px 14px 0;
+      border-width: 13px 10px 13px 0;
       border-color: transparent var(--navy) transparent transparent;
     }
 
     .ribbon-label::after {
       right: -10px;
-      border-width: 14px 0 14px 10px;
+      border-width: 13px 0 13px 10px;
       border-color: transparent transparent transparent var(--navy);
     }
 
     /* コンテナ */
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 12px 14px;
+      padding: 10px 12px;
     }
 
-    /* ヘッダー */
+    /* コンパクトなヘッダー（タイトル・説明・犬キャラ・言語切替） */
     .site-header {
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       background: var(--white);
       border: var(--border-w) solid var(--navy);
-      border-radius: 24px;
-      box-shadow: 6px 6px 0 var(--navy);
+      border-radius: 22px;
+      box-shadow: 5px 5px 0 var(--navy);
     }
 
     .header-left {
@@ -142,71 +152,43 @@
     .app-title {
       margin: 0;
       font-weight: 900;
-      line-height: 1.15;
+      line-height: 1.1;
       white-space: nowrap;
-      font-size: clamp(1.35rem, 6.2vw, 2.35rem);
+      font-size: clamp(1.38rem, 6.2vw, 2.3rem);
       letter-spacing: -0.02em;
       text-shadow: 2px 2px 0 rgba(20, 36, 75, 0.12);
     }
 
-    .title-ku {
-      color: var(--navy);
-    }
-    .title-ura {
-      color: var(--coral);
-    }
-    .title-map {
-      color: var(--blue);
-    }
+    .title-ku { color: var(--navy); }
+    .title-ura { color: var(--coral); }
+    .title-map { color: var(--blue); }
 
     .header-subtitle {
-      margin: 6px 0 8px;
-      font-size: clamp(0.75rem, 2.9vw, 0.92rem);
+      margin: 4px 0 7px;
+      font-size: clamp(0.73rem, 2.8vw, 0.9rem);
       font-weight: 700;
       color: var(--text-muted);
     }
 
-    .header-badges {
+    /* 言語切替バー */
+    .lang-bar {
       display: flex;
+      align-items: center;
+      gap: 5px;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
     }
 
-    .pin-counter-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--yellow);
-      border: 2.5px solid var(--navy);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      box-shadow: 2px 2px 0 var(--navy);
-    }
-
-    .pin-counter-badge strong {
-      font-size: 1.05rem;
-      color: var(--coral-dark);
-    }
-
-    .sync-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #e6fcf5;
+    .lang-select {
       border: 2px solid var(--navy);
       border-radius: 999px;
       padding: 3px 10px;
-      font-size: 0.72rem;
+      font-family: inherit;
+      font-size: 0.74rem;
       font-weight: 800;
-      color: #0b7285;
-    }
-
-    .sync-badge.warn {
-      background: #fff3bf;
-      color: #9c6b00;
+      background: #eef8ff;
+      color: var(--navy);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--navy);
     }
 
     .header-right {
@@ -217,9 +199,9 @@
     }
 
     .mascot-box {
-      width: clamp(86px, 23vw, 124px);
-      height: clamp(86px, 23vw, 124px);
-      border-radius: 22px;
+      width: clamp(78px, 21vw, 112px);
+      height: clamp(78px, 21vw, 112px);
+      border-radius: 20px;
       border: 3px solid var(--navy);
       background: #e6f7ff;
       box-shadow: 4px 4px 0 var(--navy);
@@ -238,26 +220,22 @@
       display: block;
     }
 
-    /* メイン地図パネル */
+    /* 縦長メイン地図パネル（バッジを地図上に重ねる構成） */
     .map-panel {
-      padding: 10px;
+      padding: 8px;
       margin-bottom: 14px;
     }
 
     .map-frame {
       position: relative;
       width: 100%;
-      height: 390px;
+      height: 66vh;
+      min-height: 440px;
+      max-height: 660px;
       border-radius: 16px;
       border: 3px solid var(--navy);
       overflow: hidden;
       background: #cfe9f5;
-    }
-
-    @media (min-width: 600px) {
-      .map-frame {
-        height: 460px;
-      }
     }
 
     #main-map {
@@ -266,39 +244,114 @@
       z-index: 1;
     }
 
-    .map-status-chip {
+    /* 地図上に被せる上部ステータスオーバーレイ */
+    .map-overlay-top {
       position: absolute;
       top: 10px;
+      left: 52px; /* Leafletのズームボタン(+/-)と重ならない位置 */
       right: 10px;
-      z-index: 500;
-      background: rgba(255, 255, 255, 0.94);
-      border: 2px solid var(--navy);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      box-shadow: 2px 2px 0 var(--navy);
+      z-index: 550;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
       pointer-events: none;
     }
 
-    .map-caption {
-      margin: 10px 4px 2px;
-      font-size: 0.82rem;
+    .overlay-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 2.5px solid var(--navy);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.76rem;
       font-weight: 800;
+      box-shadow: 2px 2px 0 var(--navy);
+      backdrop-filter: blur(4px);
+    }
+
+    .overlay-pin-count {
+      background: rgba(255, 212, 59, 0.96);
       color: var(--navy);
+    }
+
+    .overlay-pin-count strong {
+      font-size: 0.96rem;
+      color: var(--coral-dark);
+    }
+
+    .overlay-sync {
+      background: rgba(230, 252, 245, 0.95);
+      color: #0b7285;
+      font-size: 0.72rem;
+    }
+
+    .overlay-sync.warn {
+      background: rgba(255, 243, 191, 0.96);
+      color: #9c6b00;
+    }
+
+    /* 地図中央の照準（メイン地図からそのままピンを立てる際の目印） */
+    .main-map-crosshair {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 500;
+      pointer-events: none;
+      width: 30px;
+      height: 30px;
+      border: 2px dashed rgba(20, 36, 75, 0.45);
+      border-radius: 50%;
       display: flex;
       align-items: center;
+      justify-content: center;
+    }
+
+    .main-map-crosshair::after {
+      content: "+";
+      font-weight: 900;
+      font-size: 1rem;
+      color: rgba(255, 93, 93, 0.75);
+    }
+
+    /* 地図上に被せる下部キャプションオーバーレイ */
+    .map-overlay-bottom {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 24px; /* 右下のAttribution表示と被らない高さ */
+      z-index: 550;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 6px;
-      background: #fff6d6;
+    }
+
+    .overlay-caption-box {
+      pointer-events: auto;
+      background: rgba(255, 246, 214, 0.94);
       border: 2px solid var(--navy);
       border-radius: 12px;
-      padding: 7px 12px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0 var(--navy);
+      max-width: 100%;
     }
 
     .legend-line {
       display: inline-block;
-      width: 22px;
-      height: 6px;
+      width: 20px;
+      height: 5px;
       background: #ff2a2a;
       border: 1.5px solid #ffffff;
       outline: 1.5px solid var(--navy);
@@ -339,6 +392,12 @@
       transform: rotate(-45deg) scale(1.22);
       z-index: 999;
       box-shadow: -3px 5px 0 var(--navy);
+    }
+
+    /* 24時間限定ストーリーピンの光る縁取り */
+    .pin-marker.story-pin {
+      border-color: #ffe600;
+      box-shadow: 0 0 0 2.5px var(--navy), -2px 4px 10px rgba(255, 93, 93, 0.75);
     }
 
     /* カテゴリバッジ色 */
@@ -464,8 +523,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .spot-num-badge {
@@ -501,7 +561,16 @@
       border: 1.5px solid var(--navy);
       border-radius: 6px;
       padding: 1px 6px;
-      margin-left: auto;
+    }
+
+    .story-tag {
+      font-size: 0.68rem;
+      font-weight: 900;
+      background: #ffe3ec;
+      color: #c9184a;
+      border: 1.5px solid var(--navy);
+      border-radius: 6px;
+      padding: 1px 6px;
     }
 
     .spot-card-body {
@@ -562,13 +631,8 @@
       gap: 10px;
     }
 
-    .stat-like {
-      color: var(--coral-dark);
-    }
-
-    .stat-comment {
-      color: var(--blue);
-    }
+    .stat-like { color: var(--coral-dark); }
+    .stat-comment { color: var(--blue); }
 
     .stat-report {
       background: #f1f3f5;
@@ -585,10 +649,10 @@
       color: var(--coral-dark);
     }
 
-    /* 固定の赤い「ピンを立てる」ボタン */
+    /* 画面下部固定の赤い「ピンを立てる」CTAボタン */
     .floating-cta-wrap {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 0;
       right: 0;
       z-index: 900;
@@ -604,9 +668,9 @@
       color: var(--white);
       border: 3.5px solid var(--navy);
       border-radius: 999px;
-      padding: 14px 32px;
+      padding: 13px 30px;
       font-family: inherit;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 6px 0 var(--navy);
@@ -672,7 +736,7 @@
 
     .modal-title {
       margin: 0;
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       font-weight: 900;
     }
 
@@ -697,7 +761,7 @@
     .picker-map-wrap {
       position: relative;
       width: 100%;
-      height: 290px;
+      height: 270px;
       border-radius: 16px;
       border: 3px solid var(--navy);
       overflow: hidden;
@@ -796,6 +860,53 @@
       color: #13795b;
     }
 
+    /* 24時間ストーリー切り替えスイッチ */
+    .duration-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .duration-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .duration-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .duration-card {
+      border: 2.5px solid var(--navy);
+      border-radius: 14px;
+      padding: 10px 10px;
+      background: var(--gray-bg);
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    .duration-card small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .duration-option input[type="radio"]:checked + .duration-card {
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--navy);
+      transform: translate(-1px, -1px);
+    }
+
+    .duration-option input[value="24h"]:checked + .duration-card {
+      background: #ffe3ec;
+      color: #a4133c;
+    }
+
     /* フォームパーツ */
     .form-group {
       margin-bottom: 14px;
@@ -843,7 +954,7 @@
     }
 
     .form-textarea {
-      min-height: 92px;
+      min-height: 88px;
       resize: vertical;
     }
 
@@ -1098,21 +1209,28 @@
   <!-- お知らせトースト -->
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
 
+  <!-- Google翻訳の隠し初期化コンテナ -->
+  <div id="google_translate_element" style="display:none;"></div>
+
   <div class="container">
-    <!-- ヘッダー -->
+    <!-- ヘッダー（タイトル・説明・犬キャラ・多言語切替） -->
     <header class="site-header">
       <div class="header-left">
         <h1 class="app-title">
           <span class="title-ku">港区</span><span class="title-ura">ウラ</span><span class="title-map">MAP</span>
         </h1>
         <p class="header-subtitle">港区の“ウラ”なスポットを、みんなでピン留め。</p>
-        <div class="header-badges">
-          <div class="pin-counter-badge">
-            <span>📍 現在のピン数：</span>
-            <strong id="total-pin-count">8</strong>
-            <span>件</span>
-          </div>
-          <div id="sync-status-badge" class="sync-badge">☁️ 接続準備中...</div>
+
+        <div class="lang-bar">
+          <select id="language-switcher" class="lang-select" aria-label="表示言語を選択">
+            <option value="ja">🌐 日本語 (JA)</option>
+            <option value="en">🇺🇸 English (EN)</option>
+            <option value="ko">🇰🇷 한국어 (KO)</option>
+            <option value="zh-CN">🇨🇳 简体中文 (ZH)</option>
+            <option value="zh-TW">🇹🇼 繁體中文 (TW)</option>
+            <option value="es">🇪🇸 Español (ES)</option>
+            <option value="vi">🇻🇳 Tiếng Việt (VI)</option>
+          </select>
         </div>
       </div>
 
@@ -1139,15 +1257,31 @@
       </div>
     </header>
 
-    <!-- 地図エリア -->
+    <!-- 縦に広げた地図エリア（バッジ類を地図上にオーバーレイ配置） -->
     <section class="pop-card map-panel" aria-label="大阪市港区マップ">
       <div class="map-frame">
         <div id="main-map"></div>
-        <div id="boundary-status" class="map-status-chip">区境データ読込中...</div>
-      </div>
-      <div class="map-caption">
-        <span class="legend-line"></span>
-        <span>赤い線の内側が大阪市港区です。区の外側は暗く表示しています。</span>
+
+        <!-- 地図中央の照準（今見ている場所にそのままピンを立てる目印） -->
+        <div class="main-map-crosshair" aria-hidden="true"></div>
+
+        <!-- 上部オーバーレイ：現在のピン数＆リアルタイム共有バッジ -->
+        <div class="map-overlay-top">
+          <div class="overlay-pill overlay-pin-count">
+            <span>📍 現在のピン数：</span>
+            <strong id="total-pin-count">8</strong>
+            <span>件</span>
+          </div>
+          <div id="sync-status-badge" class="overlay-pill overlay-sync">☁️ 接続準備中...</div>
+        </div>
+
+        <!-- 下部オーバーレイ：区境の案内 -->
+        <div class="map-overlay-bottom">
+          <div class="overlay-caption-box">
+            <span class="legend-line"></span>
+            <span>赤い線の内側が大阪市港区です。区の外側は暗く表示しています。</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1170,7 +1304,7 @@
     <main id="spots-list" class="spots-grid" aria-live="polite"></main>
   </div>
 
-  <!-- 画面下部固定の「ピンを立てる」CTAボタン -->
+  <!-- 画面下部固定の赤い「ピンを立てる」CTAボタン -->
   <div class="floating-cta-wrap">
     <button type="button" id="open-post-modal-btn" class="btn-post-pin">
       <span>📍</span>
@@ -1188,9 +1322,9 @@
 
       <form id="post-form" novalidate>
         <div class="form-group">
-          <label class="form-label">① 地図で場所を選ぶ<span class="req-badge">必須</span></label>
+          <label class="form-label">① 地図で場所を確認・調整する<span class="req-badge">必須</span></label>
           <p style="margin:0 0 8px; font-size:0.78rem; color:var(--text-muted); font-weight:700;">
-            地図をタップ、ドラッグして「表示中心にピンを置く」、または現在地から選べます（2本指ピンチで拡大OK）。
+            メイン地図で見ていた位置がそのままセットされています。タップ・ドラッグ・現在地で微調整もできます。
           </p>
 
           <div class="picker-map-wrap">
@@ -1214,27 +1348,47 @@
         </div>
 
         <div class="form-group">
-          <label for="input-title" class="form-label">② スポット名<span class="req-badge">必須</span></label>
-          <input type="text" id="input-title" class="form-input" maxlength="40" placeholder="例：謎のタコ滑り台、路地裏のレトロ自販機" required />
+          <label class="form-label">② 投稿タイプ（表示期間）<span class="req-badge">必須</span></label>
+          <div class="duration-grid">
+            <label class="duration-option">
+              <input type="radio" name="post-duration" value="permanent" checked />
+              <div class="duration-card">
+                📌 ずっと残す
+                <small>通常のスポット登録</small>
+              </div>
+            </label>
+            <label class="duration-option">
+              <input type="radio" name="post-duration" value="24h" />
+              <div class="duration-card">
+                ⏳ 24時間で消える
+                <small>今だけ情報・ストーリー</small>
+              </div>
+            </label>
+          </div>
         </div>
 
         <div class="form-group">
-          <label for="input-category" class="form-label">③ カテゴリ<span class="req-badge">必須</span></label>
+          <label for="input-title" class="form-label">③ スポット名<span class="req-badge">必須</span></label>
+          <input type="text" id="input-title" class="form-input" maxlength="40" placeholder="例：謎のタコ滑り台、今だけキッチンカー来てる！" required />
+        </div>
+
+        <div class="form-group">
+          <label for="input-category" class="form-label">④ カテゴリ<span class="req-badge">必須</span></label>
           <select id="input-category" class="form-select" required></select>
         </div>
 
         <div class="form-group">
-          <label for="input-comment" class="form-label">④ 紹介コメント<span class="req-badge">必須</span></label>
+          <label for="input-comment" class="form-label">⑤ 紹介コメント<span class="req-badge">必須</span></label>
           <textarea id="input-comment" class="form-textarea" maxlength="400" placeholder="どんな場所か、おすすめポイントやウラ情報を教えてください！" required></textarea>
         </div>
 
         <div class="form-group">
-          <label for="input-nickname" class="form-label">⑤ ニックネーム<span class="opt-badge">任意</span></label>
+          <label for="input-nickname" class="form-label">⑥ ニックネーム<span class="opt-badge">任意</span></label>
           <input type="text" id="input-nickname" class="form-input" maxlength="20" placeholder="未入力なら「匿名」になります" />
         </div>
 
         <div class="form-group">
-          <label for="input-photo" class="form-label">⑥ 写真<span class="opt-badge">任意</span></label>
+          <label for="input-photo" class="form-label">⑦ 写真<span class="opt-badge">任意</span></label>
           <input type="file" id="input-photo" class="form-input" accept="image/*" />
           <div id="photo-preview-wrap" class="photo-preview-wrap">
             <img id="photo-preview-img" class="photo-preview-img" alt="アップロード画像のプレビュー" />
@@ -1257,6 +1411,62 @@
       <div id="detail-content"></div>
     </div>
   </div>
+
+  <!-- Google Translate 初期化スクリプト（ページ内の新規投稿・コメントも自動翻訳） -->
+  <script>
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: 'ja',
+            includedLanguages: 'ja,en,ko,zh-CN,zh-TW,es,vi',
+            autoDisplay: false
+          },
+          'google_translate_element'
+        );
+      }
+    }
+
+    function applyPageLanguage(langCode) {
+      if (!langCode || langCode === 'ja') {
+        // 日本語に戻す場合はgoogtransクッキーをクリアしてリロード
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + location.hostname;
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo && combo.value !== '' && combo.value !== 'ja') {
+          location.reload();
+        }
+        return;
+      }
+
+      document.cookie = `googtrans=/ja/${langCode}; path=/;`;
+      document.cookie = `googtrans=/ja/${langCode}; path=/; domain=.${location.hostname}`;
+
+      const triggerCombo = (attempt = 0) => {
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+          combo.value = langCode;
+          combo.dispatchEvent(new Event('change'));
+        } else if (attempt < 15) {
+          setTimeout(() => triggerCombo(attempt + 1), 250);
+        }
+      };
+      triggerCombo();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const switcher = document.getElementById('language-switcher');
+      // 既存のクッキーから選択状態を復元
+      const match = document.cookie.match(/googtrans=\/ja\/([^;]+)/);
+      if (match && match[1]) {
+        switcher.value = match[1];
+      }
+      switcher.addEventListener('change', (e) => {
+        applyPageLanguage(e.target.value);
+      });
+    });
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -1304,6 +1514,13 @@
       }
     }
 
+    /**
+     * =========================================================================
+     * 1. 定数・カテゴリ・公式ガイドスポット（初期データ）
+     * =========================================================================
+     */
+    const REPORT_DELETE_THRESHOLD = 2; // 「事実と違う」2件で自動削除
+
     const CATEGORIES = [
       { id: 1, name: 'お店・グルメ', className: 'cat-bg-1', color: '#ff6b6b' },
       { id: 2, name: '定番・観光', className: 'cat-bg-2', color: '#ff9f1c' },
@@ -1327,6 +1544,7 @@
         lng: 135.428965,
         photo: '',
         createdAt: '2026-01-01T10:00:00.000Z',
+        expiresAt: null,
         isOfficial: true,
         likedBy: [],
         reportedBy: [],
@@ -1344,6 +1562,7 @@
         lng: 135.430989,
         photo: '',
         createdAt: '2026-01-01T10:01:00.000Z',
+        expiresAt: null,
         isOfficial: true,
         likedBy: [],
         reportedBy: [],
@@ -1359,6 +1578,7 @@
         lng: 135.432775,
         photo: '',
         createdAt: '2026-01-01T10:02:00.000Z',
+        expiresAt: null,
         isOfficial: true,
         likedBy: [],
         reportedBy: [],
@@ -1374,6 +1594,7 @@
         lng: 135.433742,
         photo: '',
         createdAt: '2026-01-01T10:03:00.000Z',
+        expiresAt: null,
         isOfficial: true,
         likedBy: [],
         reportedBy: [],
@@ -1389,6 +1610,7 @@
         lng: 135.425850,
         photo: '',
         createdAt: '2026-01-01T10:04:00.000Z',
+        expiresAt: null,
         isOfficial: true,
         likedBy: [],
         reportedBy: [],
@@ -1404,6 +1626,7 @@
         lng: 135.446155,
         photo: '',
         createdAt: '2026-01-01T10:05:00.000Z',
+        expiresAt: null,
         isOfficial: true,
         likedBy: [],
         reportedBy: [],
@@ -1419,6 +1642,7 @@
         lng: 135.461480,
         photo: '',
         createdAt: '2026-01-01T10:06:00.000Z',
+        expiresAt: null,
         isOfficial: true,
         likedBy: [],
         reportedBy: [],
@@ -1434,6 +1658,7 @@
         lng: 135.465520,
         photo: '',
         createdAt: '2026-01-01T10:07:00.000Z',
+        expiresAt: null,
         isOfficial: true,
         likedBy: [],
         reportedBy: [],
@@ -1468,6 +1693,19 @@
 
     const FIRESTORE_COLLECTION = 'minato_spots';
 
+    // 有効期限（24時間ストーリー）が切れているか判定
+    function isSpotExpired(spot) {
+      if (!spot || !spot.expiresAt) return false;
+      const expTime = new Date(spot.expiresAt).getTime();
+      if (Number.isNaN(expTime)) return false;
+      return Date.now() >= expTime;
+    }
+
+    /**
+     * =========================================================================
+     * 2. データアクセス層（Firebase Firestore リアルタイム共有対応）
+     * =========================================================================
+     */
     const DataRepository = {
       getClientId() {
         try {
@@ -1495,7 +1733,7 @@
 
       subscribeSpots(onUpdate, onError) {
         if (!db) {
-          const localSpots = this.fetchLocalSpots();
+          const localSpots = this.fetchLocalSpots().filter(s => !isSpotExpired(s));
           onUpdate(localSpots);
           return () => {};
         }
@@ -1504,11 +1742,17 @@
         return onSnapshot(
           q,
           (snapshot) => {
-            const list = [];
+            const activeList = [];
             snapshot.forEach((docSnap) => {
-              list.push({ id: docSnap.id, ...docSnap.data() });
+              const item = { id: docSnap.id, ...docSnap.data() };
+              if (isSpotExpired(item)) {
+                // 24時間経過した期限切れストーリーは裏側で自動削除
+                deleteDoc(doc(db, FIRESTORE_COLLECTION, docSnap.id)).catch(() => {});
+              } else {
+                activeList.push(item);
+              }
             });
-            onUpdate(list);
+            onUpdate(activeList);
           },
           (err) => {
             console.error('Firestore 購読エラー:', err);
@@ -1525,7 +1769,8 @@
             return [...INITIAL_OFFICIAL_SPOTS];
           }
           const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...INITIAL_OFFICIAL_SPOTS];
+          const valid = Array.isArray(parsed) ? parsed.filter(s => !isSpotExpired(s)) : [];
+          return valid.length > 0 ? valid : [...INITIAL_OFFICIAL_SPOTS];
         } catch (_) {
           return [...INITIAL_OFFICIAL_SPOTS];
         }
@@ -1539,6 +1784,11 @@
 
       async createSpot(newSpotData) {
         const spotId = 'spot_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        const now = Date.now();
+        const expiresAt = newSpotData.is24h
+          ? new Date(now + 24 * 60 * 60 * 1000).toISOString()
+          : null;
+
         const spot = {
           id: spotId,
           title: newSpotData.title,
@@ -1548,7 +1798,8 @@
           lat: Number(newSpotData.lat),
           lng: Number(newSpotData.lng),
           photo: newSpotData.photo || '',
-          createdAt: new Date().toISOString(),
+          createdAt: new Date(now).toISOString(),
+          expiresAt: expiresAt,
           isOfficial: false,
           likedBy: [],
           reportedBy: [],
@@ -1606,7 +1857,8 @@
           ? (current.reportedBy || []).filter(id => id !== clientId)
           : [...(current.reportedBy || []), clientId];
 
-        if (nextReportedBy.length >= 5) {
+        // 2件集まったら自動削除
+        if (nextReportedBy.length >= REPORT_DELETE_THRESHOLD) {
           if (db) {
             await deleteDoc(doc(db, FIRESTORE_COLLECTION, spotId));
           } else {
@@ -1667,6 +1919,11 @@
       }
     };
 
+    /**
+     * =========================================================================
+     * 3. アプリケーション状態管理
+     * =========================================================================
+     */
     const AppState = {
       spots: [],
       selectedCategory: 'all',
@@ -1687,15 +1944,18 @@
     let pickerMarker = null;
     let pickerBoundaryLayer = null;
 
+    /**
+     * =========================================================================
+     * 4. 行政界（OpenStreetMap Relation 358682）取得＆内外判定
+     * =========================================================================
+     */
     async function loadMinatoBoundary() {
-      const statusChip = document.getElementById('boundary-status');
       try {
         const cached = localStorage.getItem(STORAGE_KEYS.BOUNDARY_CACHE);
         if (cached) {
           const rings = JSON.parse(cached);
           if (Array.isArray(rings) && rings.length > 0) {
             AppState.minatoPolygons = rings;
-            statusChip.textContent = '港区行政界表示中';
             return;
           }
         }
@@ -1721,14 +1981,11 @@
           try {
             localStorage.setItem(STORAGE_KEYS.BOUNDARY_CACHE, JSON.stringify(stitchedRings));
           } catch (_) {}
-          statusChip.textContent = '港区行政界（OSM 358682）';
           return;
         }
-        throw new Error('Polygon stitching failed');
       } catch (err) {
         console.warn('OSM Relation 358682 フォールバック:', err);
         AppState.minatoPolygons = FALLBACK_MINATO_POLYGON;
-        statusChip.textContent = '港区エリア表示中';
       }
     }
 
@@ -1860,9 +2117,13 @@
       return group;
     }
 
+    /**
+     * =========================================================================
+     * 5. 地図初期化（メイン地図の表示位置・ズームをそのままピン立てへ引き継ぎ）
+     * =========================================================================
+     */
     function initMainMap() {
       if (typeof L === 'undefined') {
-        document.getElementById('boundary-status').textContent = '地図読込エラー';
         showToast('地図ライブラリの読み込みに失敗しました。通信環境をご確認ください。');
         return;
       }
@@ -1891,15 +2152,16 @@
       mainBoundaryLayer = createMaskAndBoundaryGroup(AppState.minatoPolygons).addTo(mainMap);
     }
 
-    function initOrResetPickerMap() {
+    function initOrResetPickerMap(initialLat, initialLng, initialZoom) {
       if (typeof L === 'undefined') return;
-      const startLat = MINATO_CENTER[0];
-      const startLng = MINATO_CENTER[1];
+      const startLat = initialLat ?? MINATO_CENTER[0];
+      const startLng = initialLng ?? MINATO_CENTER[1];
+      const startZoom = Math.max(initialZoom ?? 15, 15);
 
       if (!pickerMap) {
         pickerMap = L.map('picker-map', {
           center: [startLat, startLng],
-          zoom: 15,
+          zoom: startZoom,
           zoomControl: true,
           touchZoom: true,
           bounceAtZoomLimits: false
@@ -1937,7 +2199,7 @@
           pickerMap.removeLayer(pickerBoundaryLayer);
         }
         pickerBoundaryLayer = createMaskAndBoundaryGroup(AppState.minatoPolygons).addTo(pickerMap);
-        pickerMap.setView([startLat, startLng], 15);
+        pickerMap.setView([startLat, startLng], startZoom);
       }
 
       setTimeout(() => {
@@ -1980,12 +2242,32 @@
       }
     }
 
+    /**
+     * =========================================================================
+     * 6. 画面描画
+     * =========================================================================
+     */
     function getCategoryInfo(categoryId) {
       return CATEGORIES.find(c => c.id === Number(categoryId)) || CATEGORIES[6];
     }
 
+    function formatRemainingTime(expiresAt) {
+      if (!expiresAt) return '';
+      const diffMs = new Date(expiresAt).getTime() - Date.now();
+      if (diffMs <= 0) return 'まもなく終了';
+      const totalMins = Math.ceil(diffMs / 60000);
+      if (totalMins < 60) {
+        return `⏳ あと${totalMins}分`;
+      }
+      const hours = Math.ceil(totalMins / 60);
+      return `⏳ あと${hours}時間`;
+    }
+
     function getDisplaySpots() {
-      const sortedByNewest = [...AppState.spots].sort(
+      // 期限切れ除外
+      const validSpots = AppState.spots.filter(s => !isSpotExpired(s));
+
+      const sortedByNewest = [...validSpots].sort(
         (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
       );
 
@@ -2009,17 +2291,18 @@
     }
 
     function renderAll() {
+      const validTotal = AppState.spots.filter(s => !isSpotExpired(s)).length;
       const displaySpots = getDisplaySpots();
 
-      document.getElementById('total-pin-count').textContent = AppState.spots.length;
+      document.getElementById('total-pin-count').textContent = validTotal;
       document.getElementById('filtered-count').textContent =
-        `${displaySpots.length} 件表示中（全 ${AppState.spots.length} 件）`;
+        `${displaySpots.length} 件表示中（全 ${validTotal} 件）`;
 
       renderMapMarkers(displaySpots);
       renderSpotCards(displaySpots);
 
       if (AppState.activeSpotId) {
-        const currentSpot = AppState.spots.find(s => s.id === AppState.activeSpotId);
+        const currentSpot = AppState.spots.find(s => s.id === AppState.activeSpotId && !isSpotExpired(s));
         if (currentSpot) {
           renderDetailModalContent(currentSpot, true);
         } else {
@@ -2035,10 +2318,11 @@
       spots.forEach(spot => {
         const cat = getCategoryInfo(spot.categoryId);
         const isActive = spot.id === AppState.activeSpotId;
+        const isStory = Boolean(spot.expiresAt);
 
         const icon = L.divIcon({
           className: 'custom-pin-wrapper',
-          html: `<div class="pin-marker ${cat.className} ${isActive ? 'active-pin' : ''}"><span>${spot.displayNumber}</span></div>`,
+          html: `<div class="pin-marker ${cat.className} ${isActive ? 'active-pin' : ''} ${isStory ? 'story-pin' : ''}"><span>${spot.displayNumber}</span></div>`,
           iconSize: [34, 34],
           iconAnchor: [17, 34]
         });
@@ -2069,6 +2353,9 @@
         const likeCount = spot.likedBy ? spot.likedBy.length : 0;
         const commentCount = spot.comments ? spot.comments.length : 0;
         const reportCount = spot.reportedBy ? spot.reportedBy.length : 0;
+        const remainingBadge = spot.expiresAt
+          ? `<span class="story-tag">${formatRemainingTime(spot.expiresAt)}</span>`
+          : '';
 
         const card = document.createElement('article');
         card.className = 'pop-card spot-card';
@@ -2083,7 +2370,10 @@
                 <span class="spot-num-badge ${cat.className}">${spot.displayNumber}</span>
                 <span class="cat-pill ${cat.className}">${escapeHtml(cat.name)}</span>
               </div>
-              ${spot.isOfficial ? '<span class="official-tag">★公式ガイド</span>' : ''}
+              <div style="display:flex; align-items:center; gap:4px; margin-left:auto;">
+                ${remainingBadge}
+                ${spot.isOfficial ? '<span class="official-tag">★公式ガイド</span>' : ''}
+              </div>
             </div>
 
             <div class="spot-card-body">
@@ -2100,7 +2390,7 @@
               <span class="stat-like">♥ ${likeCount}</span>
               <span class="stat-comment">💬 ${commentCount}</span>
             </div>
-            <span class="stat-report ${reportCount >= 3 ? 'warn' : ''}">事実と違う ${reportCount}/5</span>
+            <span class="stat-report ${reportCount >= 1 ? 'warn' : ''}">事実と違う ${reportCount}/${REPORT_DELETE_THRESHOLD}</span>
           </div>
         `;
 
@@ -2147,8 +2437,13 @@
       ).join('');
     }
 
+    /**
+     * =========================================================================
+     * 7. スポット詳細モーダル
+     * =========================================================================
+     */
     function openDetailModal(spotId, flyToMap = true) {
-      const spot = AppState.spots.find(s => s.id === spotId);
+      const spot = AppState.spots.find(s => s.id === spotId && !isSpotExpired(s));
       if (!spot) return;
 
       AppState.activeSpotId = spotId;
@@ -2172,6 +2467,9 @@
       const likeCount = (spot.likedBy || []).length;
       const reportCount = (spot.reportedBy || []).length;
       const comments = spot.comments || [];
+      const remainingBadge = spot.expiresAt
+        ? `<span class="story-tag">24時間限定（${formatRemainingTime(spot.expiresAt)}）</span>`
+        : '';
 
       const googleMapsDirUrl = `https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lng}`;
 
@@ -2183,6 +2481,7 @@
 
         <div class="detail-meta-row">
           <span class="cat-pill ${cat.className}">${escapeHtml(cat.name)}</span>
+          ${remainingBadge}
           ${spot.isOfficial ? '<span class="official-tag">★港区ウラMAP公式ガイド</span>' : ''}
         </div>
 
@@ -2205,7 +2504,7 @@
 
           <button type="button" id="btn-toggle-report" class="btn-reaction ${reported ? 'reported' : ''}">
             <span>⚠️</span>
-            <span>事実と違う ${reportCount}/5</span>
+            <span>事実と違う ${reportCount}/${REPORT_DELETE_THRESHOLD}</span>
           </button>
         </div>
 
@@ -2256,7 +2555,7 @@
           const result = await DataRepository.toggleReport(spot.id, AppState.clientId);
           if (result.deleted) {
             closeDetailModal();
-            showToast(`「${result.deletedTitle}」は「事実と違う」が5件集まったため自動削除されました。`);
+            showToast(`「${result.deletedTitle}」は「事実と違う」が${REPORT_DELETE_THRESHOLD}件集まったため自動削除されました。`);
           } else if (result.spot) {
             renderDetailModalContent(result.spot, true);
           }
@@ -2293,12 +2592,29 @@
       renderAll();
     }
 
+    /**
+     * =========================================================================
+     * 8. 投稿フォーム（メイン地図の現在表示位置をそのまま引き継ぎ）
+     * =========================================================================
+     */
     function openPostModal() {
       document.getElementById('post-form').reset();
       AppState.uploadedPhotoBase64 = '';
       document.getElementById('photo-preview-wrap').classList.remove('show');
+
+      // メイン地図で現在見ている中心座標・ズーム倍率をそのまま引き継ぐ
+      let initLat = MINATO_CENTER[0];
+      let initLng = MINATO_CENTER[1];
+      let initZoom = 15;
+      if (mainMap) {
+        const c = mainMap.getCenter();
+        initLat = c.lat;
+        initLng = c.lng;
+        initZoom = mainMap.getZoom();
+      }
+
       document.getElementById('post-modal').classList.add('open');
-      initOrResetPickerMap();
+      initOrResetPickerMap(initLat, initLng, initZoom);
     }
 
     function closePostModal() {
@@ -2430,6 +2746,8 @@
         const categoryId = document.getElementById('input-category').value;
         const comment = document.getElementById('input-comment').value.trim();
         const nickname = document.getElementById('input-nickname').value.trim();
+        const durationVal = document.querySelector('input[name="post-duration"]:checked')?.value || 'permanent';
+        const is24h = durationVal === '24h';
 
         if (!title) {
           showToast('スポット名を入力してください。');
@@ -2452,7 +2770,8 @@
             nickname,
             lat: AppState.pickedLatLng.lat,
             lng: AppState.pickedLatLng.lng,
-            photo: AppState.uploadedPhotoBase64
+            photo: AppState.uploadedPhotoBase64,
+            is24h
           });
 
           AppState.selectedCategory = 'all';
@@ -2470,7 +2789,11 @@
 
           closePostModal();
           renderAll();
-          showToast('新しいピンを立てました！全員の地図に共有されます。');
+          showToast(
+            is24h
+              ? '24時間限定ストーリーピンを立てました！'
+              : '新しいピンを立てました！全員の地図に共有されます。'
+          );
 
           openDetailModal(created.id, true);
         } catch (err) {
@@ -2514,6 +2837,11 @@
       }, 3400);
     }
 
+    /**
+     * =========================================================================
+     * 9. アプリ起動処理
+     * =========================================================================
+     */
     async function bootstrapApp() {
       const syncBadge = document.getElementById('sync-status-badge');
 
@@ -2538,11 +2866,21 @@
             }
           );
         } else {
-          syncBadge.textContent = '📱 ローカル試用モード（Firebase未設定）';
+          syncBadge.textContent = '📱 ローカル試用モード';
           syncBadge.classList.add('warn');
           AppState.spots = DataRepository.fetchLocalSpots();
           renderAll();
         }
+
+        // 1分ごとに24時間期限切れストーリーの残り時間更新＆期限切れ自動消去をチェック
+        setInterval(() => {
+          const beforeCount = AppState.spots.length;
+          const alive = AppState.spots.filter(s => !isSpotExpired(s));
+          if (alive.length !== beforeCount) {
+            AppState.spots = alive;
+          }
+          renderAll();
+        }, 60000);
 
         await loadMinatoBoundary();
         refreshMainBoundaryLayer();
