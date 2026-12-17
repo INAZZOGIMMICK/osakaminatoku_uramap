@@ -252,7 +252,7 @@
       background: #bfe8f7;
     }
 
-    /* 地図タイルをイラスト調・親しみやすいポップテイストに補正 */
+    /* 地図タイルを親しみやすいポップ＆イラスト調に補正 */
     .leaflet-tile-pane {
       filter: saturate(1.18) brightness(1.03) contrast(0.95);
     }
@@ -2107,14 +2107,13 @@
 
     /**
      * =========================================================================
-     * 5. 地図初期化（CARTO Voyager イラスト調マップに変更）
+     * 5. 地図初期化（APIキー不要のOpenStreetMapタイルを使用）
      * =========================================================================
      */
     function addIllustratedTileLayer(mapInstance) {
-      return L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        subdomains: 'abcd',
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+        attribution: '&copy; OpenStreetMap contributors'
       }).addTo(mapInstance);
     }
 
