@@ -130,7 +130,7 @@
       padding: 10px 12px;
     }
 
-    /* コンパクトなヘッダー（タイトル・説明・犬キャラ・言語切替） */
+    /* コンパクトなヘッダー（タイトル・説明・イラスト・言語切替） */
     .site-header {
       padding: 10px 14px;
       margin-bottom: 10px;
@@ -198,25 +198,29 @@
       justify-content: center;
     }
 
+    /* 【差し替え・はみ出し対応用】角丸枠を外し、はみ出しも切らずに表示するスタイル */
     .mascot-box {
-      width: clamp(78px, 21vw, 112px);
-      height: clamp(78px, 21vw, 112px);
-      border-radius: 20px;
-      border: 3px solid var(--navy);
-      background: #e6f7ff;
-      box-shadow: 4px 4px 0 var(--navy);
-      overflow: hidden;
+      width: clamp(92px, 24vw, 132px);
+      height: auto;
+      min-height: 82px;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      overflow: visible;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      z-index: 2;
     }
 
     .mascot-box img,
     .mascot-box svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: 112%;
+      height: auto;
+      max-width: none;
+      object-fit: contain;
       display: block;
     }
 
@@ -238,10 +242,17 @@
       background: #cfe9f5;
     }
 
-    #main-map {
+    #main-map,
+    #picker-map {
       width: 100%;
       height: 100%;
       z-index: 1;
+      background: #bfe8f7;
+    }
+
+    /* 地図タイルをイラスト調・親しみやすいポップテイストに補正 */
+    .leaflet-tile-pane {
+      filter: saturate(1.18) brightness(1.03) contrast(0.95);
     }
 
     /* 地図上に被せる上部ステータスオーバーレイ */
@@ -768,11 +779,6 @@
       margin-bottom: 10px;
     }
 
-    #picker-map {
-      width: 100%;
-      height: 100%;
-    }
-
     .center-crosshair {
       position: absolute;
       top: 50%;
@@ -1213,7 +1219,7 @@
   <div id="google_translate_element" style="display:none;"></div>
 
   <div class="container">
-    <!-- ヘッダー（タイトル・説明・犬キャラ・多言語切替） -->
+    <!-- ヘッダー（タイトル・説明・カップル地図探しベクターイラスト・多言語切替） -->
     <header class="site-header">
       <div class="header-left">
         <h1 class="app-title">
@@ -1229,29 +1235,13 @@
             <option value="zh-CN">🇨🇳 简体中文 (ZH)</option>
             <option value="zh-TW">🇹🇼 繁體中文 (TW)</option>
             <option value="es">🇪🇸 Español (ES)</option>
-            <option value="vi">🇻🇳 Tiếng Việt (VI)</option>
-          </select>
+            <option value="vi">🇻🇳 Tiếng Việt      <div class="header-right">
+        <!-- ★【画像差し替え箇所】ご自身で用意した画像を使う場合は下の <img src="./map-couple.png" ...> に差し替えてください -->
+        <div class="mascot-box" title="紙の地図を広げてスポットを探す2人">
+          <img src="./map-couple.png" alt="紙の地図を広げてスポットを探す男性と女性のイラスト" />
         </div>
-      </div>
-
-      <div class="header-right">
-        <div class="mascot-box" title="港区ウラMAP マスコット犬">
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="港区ウラMAPの犬キャラクター">
-            <rect width="200" height="200" fill="#dff5ff"/>
-            <circle cx="100" cy="155" r="56" fill="#ff5d5d" stroke="#14244b" stroke-width="6"/>
-            <circle cx="100" cy="155" r="32" fill="#ffffff" stroke="#14244b" stroke-width="5"/>
-            <ellipse cx="48" cy="86" rx="22" ry="38" transform="rotate(-18 48 86)" fill="#d99b52" stroke="#14244b" stroke-width="6"/>
-            <ellipse cx="152" cy="86" rx="22" ry="38" transform="rotate(18 152 86)" fill="#d99b52" stroke="#14244b" stroke-width="6"/>
-            <circle cx="100" cy="96" r="52" fill="#f7c873" stroke="#14244b" stroke-width="6"/>
-            <ellipse cx="100" cy="112" rx="26" ry="20" fill="#fff8eb" stroke="#14244b" stroke-width="4"/>
-            <circle cx="80" cy="88" r="7" fill="#14244b"/>
-            <circle cx="82" cy="86" r="2.5" fill="#ffffff"/>
-            <circle cx="120" cy="88" r="7" fill="#14244b"/>
-            <circle cx="122" cy="86" r="2.5" fill="#ffffff"/>
-            <ellipse cx="100" cy="105" rx="9" ry="6" fill="#14244b"/>
-            <path d="M88 117 Q100 128 112 117" fill="none" stroke="#14244b" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M68 48 Q100 28 132 48 L124 62 L76 62 Z" fill="#ffffff" stroke="#14244b" stroke-width="5" stroke-linejoin="round"/>
-            <rect x="74" y="54" width="52" height="9" rx="4" fill="#1e88e5" stroke="#14244b" stroke-width="4"/>
+      </div>/>
+            </g>
           </svg>
         </div>
       </div>
@@ -1429,7 +1419,6 @@
 
     function applyPageLanguage(langCode) {
       if (!langCode || langCode === 'ja') {
-        // 日本語に戻す場合はgoogtransクッキーをクリアしてリロード
         document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
         document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + location.hostname;
         const combo = document.querySelector('.goog-te-combo');
@@ -1456,7 +1445,6 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       const switcher = document.getElementById('language-switcher');
-      // 既存のクッキーから選択状態を復元
       const match = document.cookie.match(/googtrans=\/ja\/([^;]+)/);
       if (match && match[1]) {
         switcher.value = match[1];
@@ -1693,7 +1681,6 @@
 
     const FIRESTORE_COLLECTION = 'minato_spots';
 
-    // 有効期限（24時間ストーリー）が切れているか判定
     function isSpotExpired(spot) {
       if (!spot || !spot.expiresAt) return false;
       const expTime = new Date(spot.expiresAt).getTime();
@@ -1746,7 +1733,6 @@
             snapshot.forEach((docSnap) => {
               const item = { id: docSnap.id, ...docSnap.data() };
               if (isSpotExpired(item)) {
-                // 24時間経過した期限切れストーリーは裏側で自動削除
                 deleteDoc(doc(db, FIRESTORE_COLLECTION, docSnap.id)).catch(() => {});
               } else {
                 activeList.push(item);
@@ -1857,7 +1843,6 @@
           ? (current.reportedBy || []).filter(id => id !== clientId)
           : [...(current.reportedBy || []), clientId];
 
-        // 2件集まったら自動削除
         if (nextReportedBy.length >= REPORT_DELETE_THRESHOLD) {
           if (db) {
             await deleteDoc(doc(db, FIRESTORE_COLLECTION, spotId));
@@ -2081,7 +2066,7 @@
         style: {
           stroke: false,
           fillColor: '#0c1833',
-          fillOpacity: 0.56
+          fillOpacity: 0.52
         },
         interactive: false
       }).addTo(group);
@@ -2119,9 +2104,17 @@
 
     /**
      * =========================================================================
-     * 5. 地図初期化（メイン地図の表示位置・ズームをそのままピン立てへ引き継ぎ）
+     * 5. 地図初期化（CARTO Voyager イラスト調マップに変更）
      * =========================================================================
      */
+    function addIllustratedTileLayer(mapInstance) {
+      return L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19,
+        subdomains: 'abcd',
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+      }).addTo(mapInstance);
+    }
+
     function initMainMap() {
       if (typeof L === 'undefined') {
         showToast('地図ライブラリの読み込みに失敗しました。通信環境をご確認ください。');
@@ -2135,10 +2128,7 @@
         tap: true
       });
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors'
-      }).addTo(mainMap);
+      addIllustratedTileLayer(mainMap);
 
       mainBoundaryLayer = createMaskAndBoundaryGroup(AppState.minatoPolygons).addTo(mainMap);
       mainMarkersLayer = L.layerGroup().addTo(mainMap);
@@ -2167,10 +2157,7 @@
           bounceAtZoomLimits: false
         });
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          attribution: '&copy; OpenStreetMap'
-        }).addTo(pickerMap);
+        addIllustratedTileLayer(pickerMap);
 
         pickerBoundaryLayer = createMaskAndBoundaryGroup(AppState.minatoPolygons).addTo(pickerMap);
 
@@ -2264,7 +2251,6 @@
     }
 
     function getDisplaySpots() {
-      // 期限切れ除外
       const validSpots = AppState.spots.filter(s => !isSpotExpired(s));
 
       const sortedByNewest = [...validSpots].sort(
@@ -2602,7 +2588,6 @@
       AppState.uploadedPhotoBase64 = '';
       document.getElementById('photo-preview-wrap').classList.remove('show');
 
-      // メイン地図で現在見ている中心座標・ズーム倍率をそのまま引き継ぐ
       let initLat = MINATO_CENTER[0];
       let initLng = MINATO_CENTER[1];
       let initZoom = 15;
@@ -2872,7 +2857,6 @@
           renderAll();
         }
 
-        // 1分ごとに24時間期限切れストーリーの残り時間更新＆期限切れ自動消去をチェック
         setInterval(() => {
           const beforeCount = AppState.spots.length;
           const alive = AppState.spots.filter(s => !isSpotExpired(s));
